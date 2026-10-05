@@ -34,10 +34,36 @@ func PerformCollectPreTreatment(args args, apply applyFn) {
 	}
 	coef := 1.0
 	switch {
-	case bottomTemp.ToInt() > 90:
-		coef = 2.0
-	case bottomTemp.ToInt() > 96:
+	case bottomTemp.ToInt() > 975:
+		coef = 5.5
+	case bottomTemp.ToInt() > 970:
+		coef = 5.0
+	case bottomTemp.ToInt() > 965:
+		coef = 4.5
+	case bottomTemp.ToInt() > 960:
+		coef = 4.0
+	case bottomTemp.ToInt() > 955:
+		coef = 3.5
+	case bottomTemp.ToInt() > 950:
 		coef = 3.0
+	case bottomTemp.ToInt() > 935:
+		coef = 2.8
+	case bottomTemp.ToInt() > 925:
+		coef = 2.5
+	case bottomTemp.ToInt() > 910:
+		coef = 2.2
+	case bottomTemp.ToInt() > 900:
+		coef = 2.0
+	case bottomTemp.ToInt() > 880:
+		coef = 1.9
+	case bottomTemp.ToInt() > 860:
+		coef = 1.7
+	case bottomTemp.ToInt() > 840:
+		coef = 1.5
+	case bottomTemp.ToInt() > 820:
+		coef = 1.3
+	case bottomTemp.ToInt() > 800:
+		coef = 1.1
 	}
 	collectGH := calcCollectGHByRefluxRatio(netPower.ToFlt(), refluxRatio.ToFlt()*coef)
 	collectPerc := calcCollectPercByCollectGH(collectGH, maxCollect.ToInt())
@@ -47,4 +73,5 @@ func PerformCollectPreTreatment(args args, apply applyFn) {
 		apply("client_desired_state.script_mode", "idle")
 		return
 	}
+	// TODO: stop at btm temp > 99.0 ??
 }

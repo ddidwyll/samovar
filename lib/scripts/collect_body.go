@@ -52,7 +52,7 @@ func PerformCollectBody(args args, apply applyFn) {
 	if btmTempFlt < 800.0 {
 		btmTempFlt = 800.0
 	}
-	btmTempFlt = btmTempFlt / 10.0
+	btmTempFlt = btmTempFlt / 10.0 + 3
 	collectGH := 0.174 * (100.0 - btmTempFlt) * netPower.ToFlt() / (refluxRatio.ToFlt() + 1.0)
 	// debug(collectGH, "collectGH")
 	collectPerc := calcCollectPercByCollectGH(int64(collectGH), maxCollect.ToInt())

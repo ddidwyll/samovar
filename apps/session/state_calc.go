@@ -32,7 +32,7 @@ func calcStableMidTemp(r clc.Report, fetch clc.FetchFn, apply clc.ApplyFn) {
 	currentTime := r.NewTimestamp
 	currentTemp := fetch("device_state.t_mid")
 	minPeriod := fetch("session_state.min_stability_period")
-	if !minPeriod.IsInt() || !currentTemp.IsInt() || currentTemp.ToInt() < 70 {
+	if !minPeriod.IsInt() || !currentTemp.IsInt() || currentTemp.ToInt() < 700 {
 		apply("session_state.is_mid_stable", "false")
 		return
 	}
@@ -45,6 +45,7 @@ func calcStableMidTemp(r clc.Report, fetch clc.FetchFn, apply clc.ApplyFn) {
 		apply("session_state.mid_stable_from", currentTime)
 		return
 	}
+	apply("session_state.mid_stable_temp", currentTemp)
 	stableDuration := currentTime - stableFrom.ToInt()
 	if stableDuration >= minPeriod.ToInt()*60*1000 {
 		apply("session_state.is_mid_stable", "true")
