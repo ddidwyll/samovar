@@ -13,18 +13,18 @@
       "id": "turbo_gun",
       "max_power": 2888,
       "max_collect": 6150,
-      "heat_loss": 15,
+      "heat_loss": 17,
       "min_stability_period": 5,
-      "min_reflux_ratio": 3.6,
+      "min_reflux_ratio": 4,
       "max_stable_temp_diff": 1
     },
     {
       "id": "bool_bool",
       "max_power": 2222,
       "max_collect": 6150,
-      "heat_loss": 15,
+      "heat_loss": 17,
       "min_stability_period": 5,
-      "min_reflux_ratio": 3.6,
+      "min_reflux_ratio": 4,
       "max_stable_temp_diff": 1
     }
   ]
